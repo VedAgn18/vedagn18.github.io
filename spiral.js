@@ -82,11 +82,13 @@
   function measure(){
     size=cards[0].offsetWidth;
     const height=find('.spiral-stage').offsetHeight;
-    const top=Math.max(0,Math.min(88,innerHeight-height));
+    const mobile=matchMedia('(max-width:920px)').matches;
+    const top=mobile?72:Math.max(0,Math.min(88,innerHeight-height));
     stage.style.setProperty('--pin',top+'px');
-    const pinned=!still()&&innerWidth>920&&innerHeight>=height+48;
+    const pinned=!still()&&(mobile?matchMedia('(orientation:portrait) and (min-height:600px)').matches:innerHeight>=height+48);
     stage.classList.toggle('pinned',pinned);
-    stage.style.setProperty('--journey',(pinned?Math.round(innerHeight*.41)*(N-1):0)+'px');
+    // A stable scroll distance keeps the selected card in place as the phone toolbar collapses.
+    stage.style.setProperty('--journey',!pinned?'0px':mobile?(28*(N-1))+'svh':Math.round(innerHeight*.41)*(N-1)+'px');
     paint();
   }
   function paint(){
@@ -168,6 +170,8 @@
     if(!still()){at=drag.start+Math.max(-1,Math.min(1,dx/(size*.68)));paint()}
   };
   scene.onpointerup=scene.onpointercancel=scene.onlostpointercapture=e=>{
+    // Touch capture transfers from the image to the scene when a swipe begins.
+    if(e.type==='lostpointercapture'&&e.target!==scene)return;
     if(!drag||drag.id!==e.pointerId)return;
     const dx=drag.x-e.clientX, start=drag.start;
     drag=null;

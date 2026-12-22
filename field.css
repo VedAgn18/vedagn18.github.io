@@ -302,3 +302,22 @@ dialog.sense-lightbox{width:min(96vw,1720px);max-width:96vw;max-height:96dvh;ove
   .sense-tools{gap:var(--space-xs);padding:var(--space-xs)}
   .sense-tools strong{font-size:13px}
 }
+
+@media(max-width:920px){
+  #reel.is-live .spiral-stage{padding-block:8px 16px;row-gap:8px;overflow-anchor:none}
+  #reel.is-live .spiral-scene,#reel.is-live .spiral-scene:has(product-replay){--w:min(66vw,34svh,420px);margin:calc(var(--w)*.19) 0 calc(var(--w)*.16 + 30px)}
+  #reel .spiral-scene::before{content:"Swipe to rotate";position:absolute;left:0;bottom:calc(var(--w)*-.16 - 26px);font:500 11px var(--font-body);color:var(--color-ink-2)}
+  #reel.pinned .spiral-scene::before{content:"Scroll or swipe to rotate"}
+  #reel .reel-nav{padding-block:4px}
+  #reel .spiral-name{font-size:clamp(26px,7vw,38px);margin:4px 0 8px}
+  #reel .spiral-stats{margin-top:10px;padding-top:8px}
+  #reel .spiral-actions{margin-top:12px}
+}
+@media(max-width:920px) and (max-height:760px) and (orientation:portrait){
+  #reel.pinned .spiral-stats{display:none}
+  #reel.pinned .spiral-line{font-size:14px;line-height:1.35}
+}
+@media(max-width:920px) and (orientation:landscape){
+  #reel.is-live .spiral-scene,#reel.is-live .spiral-scene:has(product-replay){--w:min(60vw,420px)}
+}
+@media(max-width:360px) and (max-height:660px){#reel.pinned .spiral-stage{row-gap:4px}}
