@@ -165,7 +165,22 @@ class ProductReplay extends HTMLElement{
     button('Next step','next',()=>this.seek(1));
     this.inspect=button('Inspect full resolution','inspect',()=>this.inspectFrame(!this.zoomed));
     this.inspect.setAttribute('aria-pressed','false');
+    let touch;
+    this.container.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='touch'||this.zoomed||!e.isPrimary){touch=null;return}
+      touch={id:e.pointerId,x:e.clientX,y:e.clientY};
+    });
+    this.container.addEventListener('pointercancel',()=>{touch=null});
+    this.container.addEventListener('pointerup',e=>{
+      if(!touch||touch.id!==e.pointerId)return;
+      const dx=e.clientX-touch.x,dy=e.clientY-touch.y;
+      touch=null;
+      if(this.zoomed||Math.abs(dx)<36||Math.abs(dx)<Math.abs(dy)*1.3)return;
+      this.seek(dx<0?1:-1);
+      this.swipeTime=performance.now();
+    });
     this.container.addEventListener('click',e=>{
+      if(performance.now()-this.swipeTime<350)return;
       if(!this.zoomed)this.inspectFrame(true,e);
     });
     this.expand=button('Enlarge tour','expand',()=>this.enlarge(!this.classList.contains('large')));
@@ -283,6 +298,7 @@ class ProductReplay extends HTMLElement{
   }
   schedule(){
     clearTimeout(this.timer);
+    const revision=this.playRevision=(this.playRevision||0)+1;
     if(this.toggle){
       this.toggle.hidden=siteMotion.paused;
       this.label(this.toggle,this.stopped?'Play tour':'Pause tour',this.stopped?'play':'pause');
@@ -302,7 +318,11 @@ class ProductReplay extends HTMLElement{
     seg.classList.remove('on');
     void seg.offsetWidth;
     seg.classList.add('on');
-    this.timer=setTimeout(()=>this.setFrame(this.index+1),this.frames[this.index][7]*PACE);
+    this.timer=setTimeout(async()=>{
+      // Keep the current screenshot visible while the next large capture decodes.
+      try{await upcoming.decode()}catch{}
+      if(this.isConnected&&this.playRevision===revision)this.setFrame(this.index+1);
+    },this.frames[this.index][7]*PACE);
   }
 }
 customElements.define('product-replay',ProductReplay);

@@ -135,6 +135,7 @@
     const k=Math.round(value), diff=value-k;
     const progress=Math.max(0,(Math.abs(diff)-.23)/.27);
     clearTimeout(settle);
+    if(!progress&&at===k&&target===k&&scene.classList.contains('resting'))return;
     aim(k+Math.sign(diff)*.5*progress*progress);
     if(progress)settle=setTimeout(()=>aim(k),120);
   }
