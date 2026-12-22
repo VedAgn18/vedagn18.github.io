@@ -1,0 +1,132 @@
+/* Project spiral, venom buttons and clearer product tours. The project list works without JavaScript. */
+
+/* ---------- Project spiral ---------- */
+.spiral{position:relative;border-top:1px solid var(--line)}
+.spiral-track{height:calc(100svh + (var(--n,8) - 1)*46svh)}
+.spiral-stage{position:sticky;top:var(--nav-height);height:100svh;overflow:hidden;contain:layout paint;--edge:max(7.5%,calc(50% - 616px))}
+.spiral-head{position:absolute;z-index:3;top:clamp(108px,14vh,150px);left:var(--edge);pointer-events:none}
+.spiral-head sup{font:500 12px var(--font-body);letter-spacing:normal;color:var(--accent);margin-left:var(--space-xs);vertical-align:top;position:relative;top:.5em}
+.spiral-head p{margin-top:var(--space-xs);color:var(--muted);font-size:15px}
+.spiral-scene{position:absolute;inset:0;perspective:1700px;perspective-origin:64% 50%;cursor:grab;touch-action:pan-y;outline-offset:-6px;
+  --w:clamp(250px,36vw,690px)}
+.spiral-scene.is-dragging{cursor:grabbing}
+.spiral-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(var(--color-paper) 0,color-mix(in oklab, var(--color-paper) 1%, transparent) 20%,color-mix(in oklab, var(--color-paper) 1%, transparent) 80%,var(--color-paper) 100%),
+  linear-gradient(90deg,var(--color-paper) 0,var(--color-paper) 37%,color-mix(in oklab, var(--color-paper) 1%, transparent) 52%)}
+.spiral-ring{position:absolute;left:66%;top:52%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.spiral-card{position:absolute;left:calc(var(--w)/-2);top:calc(var(--w)*-.3125);width:var(--w);aspect-ratio:16/10;display:flex;flex-direction:column;
+  border-radius:14px;overflow:hidden;background:var(--color-paper-2);border:1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);will-change:transform,opacity;user-select:none;-webkit-user-drag:none}
+.spiral-card.is-front{border-color:color-mix(in oklab, var(--color-accent) 45%, transparent);box-shadow:0 40px 110px color-mix(in oklab, var(--color-shadow) 87%, transparent)}
+.plate-bar{flex:none;display:flex;align-items:center;gap:var(--space-xs);height:clamp(22px,2.3vw,34px);padding-inline:var(--space-sm);background:var(--color-paper-3);border-bottom:1px solid color-mix(in oklab, var(--color-ink) 8%, transparent)}
+.plate-bar i{width:8px;height:8px;border-radius:50%;background:var(--color-rule-2)}
+.plate-bar em{margin:0 auto;translate:-15px;font:500 clamp(9px,.78vw,12px) var(--font-body);color:var(--color-muted);font-style:normal}
+.plate-shot{flex:1;min-height:0;display:grid;background:var(--color-paper-2)}
+.plate-shot img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;pointer-events:none}
+.plate-shot.screen img{object-position:50% 0}
+.plate-shot.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3xs)}
+.plate-shot.sheet{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:var(--space-3xs)}
+.plate-shot.pixel img{image-rendering:pixelated}
+.plate-cap{position:absolute;inset:auto 0 0;display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-sm);padding:var(--space-xl) var(--space-md) var(--space-sm);
+  background:linear-gradient(color-mix(in oklab, var(--color-paper) 1%, transparent),color-mix(in oklab, var(--color-paper) 91%, transparent) 62%);transition:opacity .3s}
+.plate-cap b{font:400 clamp(14px,1.5vw,22px)/1.15 var(--font-display);letter-spacing:var(--tracking-display)}
+.plate-cap small{font:500 clamp(8px,.72vw,11px) var(--font-body);color:var(--color-ink-2);text-align:right}
+.spiral-card.is-front .plate-cap{opacity:0}
+
+.spiral-now{position:absolute;z-index:3;left:var(--edge);top:50%;translate:0 -42%;width:min(31%,430px)}
+.spiral-kind{color:var(--accent)}
+.spiral-name{margin:var(--space-md) 0 var(--space-md);color:var(--paper);font:400 clamp(34px,4.3vw,70px)/.98 var(--font-display);letter-spacing:var(--tracking-display);text-wrap:balance}
+.spiral-line{color:var(--color-muted);font-size:clamp(15px,1.12vw,17px);line-height:1.55;max-width:27em}
+.spiral-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(20px,2.2vw,36px);margin:var(--space-lg) 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.spiral-stats div{min-width:0}
+.spiral-stats dt{font:400 clamp(19px,1.75vw,27px)/1.1 var(--font-display);letter-spacing:var(--tracking-display);font-variant-numeric:tabular-nums}
+.spiral-stats dd{margin:var(--space-2xs) 0 0;font-size:13px;line-height:1.3;color:var(--muted)}
+.spiral-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-xs) var(--space-lg);margin-top:28px}
+.spiral-open{display:inline-flex;align-items:center;gap:var(--space-md);height:49px;padding:0 20px;border-radius:9px;background:var(--accent);color:var(--color-paper-2);font-size:15px;font-weight:560}
+.spiral-open svg{width:17px;height:17px;stroke-width:2}
+.spiral-actions .inline{margin:0;color:var(--paper)}
+.spiral-actions .inline:hover{color:var(--accent)}
+.spiral-actions .inline[hidden]{display:none}
+.spiral-side{position:absolute;z-index:3;right:var(--edge);top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-md);pointer-events:none}
+.spiral-count{font:500 12px/1 var(--font-body);letter-spacing:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.spiral-rail{width:2px;height:min(30vh,240px);background:var(--line);border-radius:2px;overflow:hidden}
+.spiral-rail i{display:block;width:100%;height:100%;background:var(--accent);transform-origin:top;transform:scaleY(0)}
+
+@media(max-width:1000px){
+  .spiral-scene{perspective:1100px;perspective-origin:50% 40%;--w:clamp(230px,62vw,520px)}
+  .spiral-scene::after{background:linear-gradient(var(--color-paper) 0,color-mix(in oklab, var(--color-paper) 1%, transparent) 16%,color-mix(in oklab, var(--color-paper) 1%, transparent) 48%,var(--color-paper) 66%)}
+  .spiral-ring{left:50%;top:36%}
+  .spiral-head{top:96px}
+  .spiral-head p{display:none}
+  .spiral-now{top:auto;bottom:clamp(18px,4vh,40px);translate:none;width:auto;right:var(--edge)}
+  .spiral-name{font-size:clamp(27px,6.4vw,44px);margin:var(--space-xs) 0 var(--space-xs)}
+  .spiral-line{font-size:14px;line-height:1.45}
+  .spiral-stats{margin-top:var(--space-sm);padding-top:var(--space-sm)}
+  .spiral-stats dt{font-size:18px}.spiral-stats dd{font-size:11.5px}
+  .spiral-actions{margin-top:var(--space-md)}
+  .spiral-side{top:36%}
+  .spiral-rail{height:18vh}
+}
+@media(max-width:420px){.spiral-line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+
+/* A plain strip of project plates when JavaScript is unavailable. */
+.spiral:not(.is-live) .spiral-track{height:auto}
+.spiral:not(.is-live) .spiral-stage{position:static;height:auto;overflow:visible;padding-block:48px 32px}
+.spiral:not(.is-live) .spiral-head{position:static;width:min(85%,1232px);margin:0 auto 28px}
+.spiral:not(.is-live) .spiral-scene{position:static;perspective:none;cursor:auto;--w:clamp(250px,30vw,420px)}
+.spiral:not(.is-live) :is(.spiral-scene::after,.spiral-now,.spiral-side){display:none}
+.spiral:not(.is-live) .spiral-scene::after{display:none}
+.spiral:not(.is-live) .spiral-ring{position:static;width:auto;height:auto;transform:none!important;display:flex;gap:var(--space-md);
+  overflow-x:auto;padding:var(--space-2xs) var(--edge) 20px;scroll-snap-type:x proximity}
+.spiral:not(.is-live) .spiral-card{position:relative;inset:auto;flex:none;transform:none!important;opacity:1!important;scroll-snap-align:start;box-shadow:none}
+.spiral:not(.is-live) .plate-cap{opacity:1}
+
+/* ---------- Clearer product tours ---------- */
+.tour-frame::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),color-mix(in oklab, var(--color-shadow) 1%, transparent) 0,color-mix(in oklab, var(--color-shadow) 1%, transparent) 34%,color-mix(in oklab, var(--color-shadow) 40%, transparent) 95%)}
+.tour-frame.focus::after{opacity:1}
+.tour-pointer svg{width:clamp(16px,3.65%,28px)}
+.tour-pointer.clicked::before{content:"";position:absolute;left:0;top:0;width:5.5%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px solid color-mix(in oklab, var(--color-accent) 85%, transparent);background:color-mix(in oklab, var(--color-accent) 9%, transparent)}
+.tour-label{gap:var(--space-sm)}
+.tour-label span::before{display:none}
+.tour-label span b{flex:none;display:grid;place-items:center;min-width:25px;height:25px;border-radius:50%;background:var(--accent);color:var(--color-paper-2);font:600 12px var(--font-body)}
+.tour-track{display:flex;gap:var(--space-2xs);height:auto;padding:0 var(--space-sm) var(--space-sm);background:none}
+.tour-track i{flex:1;height:3px;border-radius:3px;background:color-mix(in oklab, var(--color-ink) 13%, transparent);transform:none;transition:none;position:relative;overflow:hidden}
+.tour-track i::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.tour-track i.done::after{transform:none}
+.tour-track i.on::after{animation:tour-fill var(--d,2s) linear forwards}
+product-replay.held .tour-track i.on::after{animation-play-state:paused}
+[data-still] .tour-track i.on::after{transform:none}
+@keyframes tour-fill{to{transform:none}}
+.list .product-cover .tour-track{display:none}
+.tour-mark{position:absolute;z-index:2;pointer-events:none;border:1.5px solid var(--accent);border-radius:10px;box-shadow:0 0 0 2000px color-mix(in oklab, var(--color-shadow) 21%, transparent);animation:mark-in .45s var(--ease-out)}
+.tour-label{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:var(--space-2xs)}
+.tour-label p{grid-column:1/-1;margin:0;padding-left:36px;font-size:13.5px;font-weight:400;line-height:1.45;color:var(--color-ink-2);max-width:62ch}
+product-replay:not([controls]) .tour-label p{display:none}
+product-replay[controls] .tour-label span{font-size:16px;font-weight:600}
+product-replay.described .tour-label p,product-replay.described .tour-label p[hidden]{display:block;min-height:2.9em}
+@media(max-width:700px){.tour-label p{padding-left:0;font-size:12.5px}product-replay[controls] .tour-label span{font-size:14px}}
+
+/* ---------- Venom buttons ---------- */
+.venom{position:relative;isolation:isolate;overflow:visible!important;background:transparent!important;border-color:transparent!important;
+  --venom:var(--accent);--venom-ink:var(--color-paper);--venom-text:var(--color-paper-2)}
+.talk.venom{--venom:var(--paper);--venom-text:var(--color-paper-2);color:var(--venom-text)}
+.venom-goo{position:absolute;z-index:-2;inset:-90px;pointer-events:none;filter:url(#venom-goo)}
+.venom-goo i{position:absolute;display:block;background:var(--venom)}
+.venom-body{inset:90px;border-radius:9px}
+.venom-blob{left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:50%;will-change:transform}
+.venom-ink{position:absolute;z-index:-1;inset:2px;border-radius:7px;background:var(--venom-ink);pointer-events:none;
+  clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%));transition:clip-path .55s var(--ease)}
+.venom-label{position:relative;display:inline-flex;align-items:center;gap:inherit;color:var(--venom-text);transition:color .22s;will-change:transform}
+.venom.is-in .venom-ink,.venom:focus-visible .venom-ink{--r:160%}
+.venom.is-in .venom-label,.venom:focus-visible .venom-label{color:var(--venom)}
+[data-still] .venom-blob{display:none}
+@media(max-width:760px){.venom-goo{inset:-60px}.venom-body{inset:60px}}
+/* The goo layer extends past the button, so stop it widening the page. */
+html,.mast{overflow-x:clip}
+
+/* Case studies with a product tour open wide, so the screen text in the tour is readable. */
+@media(min-width:1050px){
+  dialog[aria-labelledby=study-title]:has(.product-viewer){width:min(94vw,1320px);max-height:min(92dvh,900px)}
+  #study:has(.product-viewer){grid-template-columns:minmax(0,64fr) minmax(0,36fr)}
+  #study:has(.product-viewer) .story{padding:48px 7% var(--space-xl) 6%}
+}

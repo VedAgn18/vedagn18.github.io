@@ -1,0 +1,125 @@
+/* Colour and movement layer: a colour per project, the type ribbon, kinetic type behind the spiral,
+   larger headings, tilting cards and the cursor label. Everything rests when motion is paused. */
+@property --stage{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --tone{syntax:'<color>';inherits:true;initial-value:transparent}
+
+
+/* ---------- Spiral: one colour per project ---------- */
+.spiral.is-live{--accent:var(--tone);transition:--stage .8s var(--ease),--tone .8s var(--ease);border-top:0;
+  border-radius:clamp(20px,3vw,44px);overflow:clip;background:var(--stage)}
+.spiral.is-live .spiral-stage{background:
+  radial-gradient(120% 90% at 78% 46%,color-mix(in srgb,var(--tone) 20%,transparent),transparent 62%),var(--stage)}
+.spiral.is-live .spiral-scene::after{background:
+  linear-gradient(var(--stage) 0,rgb(from var(--stage) r g b/0) 18%,rgb(from var(--stage) r g b/0) 82%,var(--stage) 100%),
+  linear-gradient(90deg,var(--stage) 0,var(--stage) 36%,rgb(from var(--stage) r g b/0) 52%)}
+.spiral.is-live .spiral-card.is-front{border-color:color-mix(in srgb,var(--tone) 60%,transparent);
+  box-shadow:0 40px 110px color-mix(in oklab, var(--color-shadow) 60%, transparent),0 0 0 6px color-mix(in srgb,var(--tone) 14%,transparent)}
+.spiral.is-live .spiral-line{color:color-mix(in srgb,var(--paper) 78%,var(--stage))}
+.spiral.is-live .spiral-stats{border-top-color:color-mix(in srgb,var(--tone) 30%,transparent)}
+.spiral.is-live .spiral-stats dt{color:var(--tone)}
+.spiral.is-live .spiral-stats dd,.spiral.is-live .spiral-head p,.spiral.is-live .spiral-count{color:color-mix(in srgb,var(--paper) 66%,var(--stage))}
+.spiral.is-live .spiral-rail{background:color-mix(in srgb,var(--paper) 18%,transparent)}
+.spiral-ghost{display:none}
+.spiral.is-live .spiral-ghost{display:block;position:absolute;z-index:2;left:0;bottom:-.17em;pointer-events:none;white-space:nowrap;width:max-content;
+  font:400 clamp(96px,15.5vw,250px)/1 var(--font-display);letter-spacing:var(--tracking-display);color:transparent;
+  -webkit-text-stroke:1.5px color-mix(in srgb,var(--tone) 42%,transparent);
+  translate:calc(42vw + var(--p,0)*(58vw - 100%)) 0;will-change:translate}
+.spiral-ghost b{font-weight:inherit;padding-right:.5em;transition:color .5s,-webkit-text-stroke-color .5s}
+.spiral-ghost b.on{color:color-mix(in srgb,var(--tone) 22%,transparent);-webkit-text-stroke-color:color-mix(in srgb,var(--tone) 85%,transparent)}
+@media(max-width:1000px){
+  .spiral.is-live .spiral-scene::after{background:linear-gradient(var(--stage) 0,rgb(from var(--stage) r g b/0) 16%,rgb(from var(--stage) r g b/0) 48%,var(--stage) 66%)}
+  .spiral.is-live .spiral-ghost{display:none}
+}
+
+/* ---------- Headings ---------- */
+.section-title h2{font-size:clamp(40px,6.2vw,96px);line-height:1;letter-spacing:var(--tracking-display)}
+.split>h2,.split>div>h2{font-size:clamp(34px,4.2vw,62px);line-height:1.02;letter-spacing:var(--tracking-display)}
+.section-title{align-items:flex-end;margin-bottom:clamp(32px,4vw,56px)}
+h2.rise{overflow:clip;overflow-clip-margin:.12em;padding-bottom:.08em}
+h2.rise>span{display:inline-block;transform:translateY(112%) rotate(4deg);transform-origin:0 100%;transition:transform 1s var(--ease)}
+h2.rise.in>span,[data-still] h2.rise>span{transform:none}
+.block{position:relative}
+.block>.section-title::before,.split::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform 1.3s var(--ease)}
+.block.seen>.section-title::before,.split.seen::before{transform:scaleX(.16)}
+.split{position:relative}
+
+/* ---------- Case-study cards ---------- */
+.work-item{--tint:var(--accent)}
+.work-item .project .mono{color:var(--tint)}
+.project:hover .open,.project:hover h3{color:var(--tint)}
+.work-item .site-links a:hover{color:var(--tint)}
+.project .cover:not(.product-cover){transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),box-shadow .4s;will-change:transform}
+.project.tilting .cover{transition:transform .08s linear,box-shadow .4s}
+.project:hover .cover{box-shadow:0 26px 70px -22px color-mix(in srgb,var(--tint) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--tint) 55%,transparent)}
+.project:hover product-replay{border-color:color-mix(in srgb,var(--tint) 60%,transparent)}
+.list .project .cover,[data-still] .project .cover{transform:none}
+
+/* ---------- Cursor label ---------- */
+.pointer-tag{position:fixed;z-index:30;left:0;top:0;pointer-events:none;display:grid;place-items:center;height:34px;min-width:34px;padding:0 var(--space-sm);border-radius:17px;
+  background:var(--paper);color:var(--color-paper-2);font:600 11px/1 var(--font-body);letter-spacing:normal;text-transform:lowercase;white-space:nowrap;
+  opacity:0;scale:.4;transition:opacity .2s,scale .32s var(--ease);will-change:transform}
+.pointer-tag.on{opacity:1;scale:1}
+@media not (hover:hover),(pointer:coarse){.pointer-tag{display:none}}
+[data-still] .pointer-tag{display:none}
+
+/* ---------- Hero entrance and contact ---------- */
+.name-line{display:block;overflow:clip;overflow-clip-margin:.1em}
+html.lively:not([data-still]) .name-line b{display:inline-block;animation:name-in 1.1s var(--ease) both}
+html.lively:not([data-still]) .name-line+.name-line b{animation-delay:.12s}
+html.lively:not([data-still]) :is(.role,.intro-text,.actions){animation:soft-in .9s var(--ease) both;animation-delay:.35s}
+html.lively:not([data-still]) .actions{animation-delay:.5s}
+@keyframes name-in{from{transform:translateY(108%) rotate(5deg)}}
+@keyframes soft-in{from{opacity:0;transform:translateY(18px)}}
+footer h2{font-size:clamp(56px,11vw,170px);line-height:.95;letter-spacing:var(--tracking-display)}
+
+.plate-shot.screen.from-left img{object-position:0 0}
+
+/* ---------- Skills wall ---------- */
+.has-wall #evidence ul{display:none}
+.skill-count{margin:clamp(36px,5vw,60px) 0 var(--space-md);color:var(--muted)}
+.skill-wall{display:flex;flex-wrap:wrap;gap:var(--space-xs)}
+.skill-wall button{--near:0;padding:var(--space-xs) var(--space-md);border:1px solid var(--color-rule);border-radius:99px;background:var(--color-paper-2);color:var(--color-muted);font:500 clamp(13px,1.15vw,16px)/1.3 var(--font-body);letter-spacing:normal;
+  transition:color .35s,background-color .35s,border-color .35s,translate .25s ease-out,scale .35s var(--ease);transition-delay:0s,0s,0s,0s,0s}
+.skill-wall button.on{color:var(--color-paper-2);background:var(--accent);border-color:var(--accent);scale:1.04;transition-delay:calc(var(--i)*28ms),calc(var(--i)*28ms),calc(var(--i)*28ms),0s,calc(var(--i)*28ms)}
+.skill-wall button:not(.on){border-color:color-mix(in srgb,var(--accent) calc(var(--near)*80%),var(--color-rule));color:color-mix(in srgb,var(--paper) calc(var(--near)*100%),var(--color-muted))}
+.skill-wall button:hover,.skill-wall button:focus-visible{border-color:var(--accent);color:var(--paper)}
+.skill-wall button.on:hover,.skill-wall button.on:focus-visible{color:var(--color-paper-2);scale:1.09}
+.skill-select button{position:relative}
+.skill-select button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.touring .skill-select button[aria-pressed=true]::after{animation:tour-fill 4.2s linear forwards}
+[data-still] .skill-wall button{transition:none;translate:none!important}
+
+/* ---------- Entries, timeline and footer ---------- */
+html.js.lively:not([data-still]) .slide{opacity:0;transform:translateX(46px);transition:opacity .7s ease,transform .9s var(--ease);transition-delay:calc(var(--i)*90ms)}
+html.lively:not([data-still]) .slide.in{opacity:1;transform:none}
+.timeline{position:relative;padding-left:clamp(var(--space-lg),3vw,var(--space-xl))}
+.timeline::before,.timeline::after{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line)}
+.timeline::after{background:var(--accent);transform:scaleY(var(--fill,0));transform-origin:top;box-shadow:0 0 14px color-mix(in oklab, var(--color-accent) 40%, transparent)}
+[data-still] .timeline::after{transform:none}
+.timeline article{position:relative}
+.timeline article::before{content:"";position:absolute;left:calc(-1*clamp(22px,3vw,38px));top:.5em;width:10px;height:10px;border-radius:50%;background:var(--color-paper-2);border:2px solid var(--color-muted);transition:border-color .4s,background-color .4s,scale .5s var(--ease)}
+.timeline article.in::before,[data-still] .timeline article::before{border-color:var(--accent);background:var(--accent);scale:1.15}
+footer h2 .letters{display:inline-flex;flex-wrap:wrap}
+footer h2 .letters>*{--lift:0;display:inline-block;translate:0 calc(var(--lift)*-.16em);transition:translate .35s var(--ease),color .35s;color:color-mix(in srgb,var(--accent) calc(var(--lift)*100%),currentColor)}
+footer h2 .letters .dot{color:var(--accent)}
+html.js.lively:not([data-still]) footer h2 .letters>*{opacity:0;transform:translateY(.7em) rotate(8deg)}
+html.lively:not([data-still]) footer h2.in .letters>*{opacity:1;transform:none;transition:translate .35s var(--ease),color .35s,opacity .5s ease calc(var(--i)*45ms),transform .9s var(--ease) calc(var(--i)*45ms)}
+html.lively:not([data-still]) footer{--near:0}
+html.lively:not([data-still]) footer .contact-line,html.lively:not([data-still]) footer .end{opacity:calc(var(--near)*1.4 - .25);transform:translateY(calc((1 - var(--near))*34px))}
+html.lively:not([data-still]) footer::before{content:"";position:absolute;inset:auto 0 0;height:70%;z-index:-1;pointer-events:none;opacity:var(--near);
+  background:radial-gradient(60% 90% at 50% 120%,color-mix(in oklab, var(--color-accent) 18%, transparent),color-mix(in oklab, var(--color-shadow) 1%, transparent) 70%)}
+.has-wall #evidence>div{margin-top:var(--space-lg)}
+
+
+/* Terminal cover for the npm package project */
+.term-cover{container-type:size;background:var(--color-paper)}
+.term{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.55em;padding:0 8cqw;font:500 clamp(8px,3.5cqw,21px)/1.35 var(--font-body);color:var(--color-ink);white-space:nowrap}
+.term p{margin:0}
+.term b,.plate-shot.term b{color:var(--color-error);font-weight:500}
+.term .dim,.plate-shot.term .dim{color:var(--color-muted)}
+.caret{display:inline-block;width:.6em;height:1.15em;vertical-align:-.2em;background:var(--color-error);animation:caret 1.1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+[data-still] .caret{animation:none}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+.plate-shot.term{container-type:size;display:flex;flex-direction:column;justify-content:center;gap:.5em;padding:0 7cqw;background:var(--color-paper);font:500 clamp(7px,3.6cqw,18px)/1.35 var(--font-body);color:var(--color-ink);white-space:nowrap;overflow:hidden}
