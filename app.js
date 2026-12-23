@@ -21,11 +21,11 @@ const studies = {
     ["Integration","I built eight API endpoints for running checks from other applications."]
   ],
   disease: [
-    ['The field problem', 'I expanded a crop disease classifier from 7 to 61 crops. A field photo can also show something the model has never learned to recognize. I wanted to measure how often the system could decline those inputs.'],
-    ["Lab accuracy versus field accuracy","The earlier model scored 97.2% on lab photos and 62.2% on field photos. Shadows, soil and overlapping leaves made the difference important for real-world use."],
-    ["Testing on field photos","I evaluated performance on new field photos. On a held-out set, top-1 accuracy rose from 55.4% to 84.5%."],
+    ['The field problem', 'I scaled disease classification from 7 to 61 crops and 59 to 372 classes. A field photo can also show something the model has never learned to recognize. I wanted to measure how often the system could decline those inputs.'],
+    ["Overall top-1 accuracy","Across 59,536 held-out images, the first prediction was correct 91.8% of the time, up from 81.0%. This benchmark combines 22,943 field photos and 36,593 lab photos."],
+    ["Field and lab results","Comparing the 322-class and 372-class versions, field accuracy rose from 55.1% to 84.4%. Lab accuracy stayed above 96%, moving from 97.2% to 96.5%."],
     ["Uncertain results","When the diagnosis is uncertain, the app gives the user several candidates to compare."],
-    ['How I tested it', 'I grouped near-duplicate photos in the same split and audited the labels. On one held-out set of field photos, top-1 accuracy rose from 55.4% to 84.5%. Other field tests varied, so I tracked each evaluation set separately.'],
+    ["How I tested it","I excluded exact and near matches to training and validation images, then weighted each test image equally. These scores compare model configurations before the final retraining. A separate farmer-photo benchmark is outside this total."],
     ['Knowing when to abstain', 'In a separate open-set evaluation, the classifier rejected 86% of unsupported crops while falsely rejecting 1.6% of supported inputs. Those two rates matter together. A stricter threshold can also turn away more valid requests.']
   ],
   package: [
